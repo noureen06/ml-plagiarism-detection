@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Plagiarism Detection</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+          background: linear-gradient(120deg, #ffe6ec, #f9c5d1);
+
+
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        h2 {
+            font-weight: 500;
+            color: #34495e;
+            margin-bottom: 15px;
+        }
+
+        .upload-box {
+            text-align: center;
+            padding: 25px;
+            border: 2px dashed #dcdde1;
+            border-radius: 15px;
+            background: #fafafa;
+        }
+
+        input[type="file"] {
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 20px;
+            background: linear-gradient(135deg, #6a89cc, #82ccdd);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f1f2f6;
+        }
+
+        .heatmap {
+            text-align: center;
+        }
+
+        .heatmap img {
+            margin-top: 15px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .report {
+            background: #fff5f5;
+            border-left: 6px solid #ff6b6b;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .report li {
+            margin: 8px 0;
+        }
+
+        .footer {
+            text-align: center;
+            color: gray;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="card">
+        <h1>📌 Online Assignment Plagiarism Detection</h1>
+
+        <div class="upload-box">
+            <form method="POST" enctype="multipart/form-data">
+                <p>Upload two or more assignments (PDF / TXT)</p>
+                <input type="file" name="files" multiple required><br>
+                <button type="submit">✨ Check Plagiarism</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TF-IDF -->
+    {% if tfidf_table %}
+    <div class="card">
+        <h2>📊 TF-IDF Similarity Matrix</h2>
+        {{ tfidf_table | safe }}
+    </div>
+    {% endif %}
+
+    <!-- HEATMAP -->
+    {% if plot_path %}
+    <div class="card heatmap">
+        <h2>🔥 Similarity Heatmap</h2>
+        <img src="{{ url_for('static', filename='heatmap.png') }}" width="500">
+        <p style="color:gray;">Darker colors indicate higher similarity</p>
+    </div>
+    {% endif %}
+
+    <!-- SEMANTIC -->
+    {% if semantic_table %}
+    <div class="card">
+        <h2>🤖 AI-Based Semantic Similarity</h2>
+        {{ semantic_table | safe }}
+    </div>
+    {% endif %}
+
+    <!-- REPORT -->
+    {% if report %}
+    <div class="card">
+        <h2>⚠️ Plagiarism Report</h2>
+        <div class="report">
+            <ul>
+                {% for r in report %}
+                <li>{{ r }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        Mini Project – Machine Learning | Flask Web Application
+    </div>
+
+</div>
+
+</body>
+</html>

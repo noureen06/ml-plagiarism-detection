@@ -1,0 +1,7 @@
+flask
+pandas
+matplotlib
+scikit-learn
+sentence-transformers
+PyPDF2
+gunicorn
